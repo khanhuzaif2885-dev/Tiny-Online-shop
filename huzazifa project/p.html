@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiny online shop</title>
+  <link rel="stylesheet" href="p.css">
+  <script src="p.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="#home">Tiny online shop</a>
+      <nav aria-label="Main navigation">
+        <a href="#products">Products</a>
+        <a href="#cart">Cart <span id="cart-count">0</span></a>
+        <a href="#orders">Orders</a>
+        <a href="#admin">Manage products</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="welcome">
+      <p class="eyebrow">A small shop for everyday things</p>
+      <h1>Find something you’ll love.</h1>
+      <p>Browse the products, add your favorites to the cart, and place a demo order.</p>
+      <a class="button-link" href="#products">Browse products</a>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The catalog</p>
+          <h2>Our products</h2>
+        </div>
+        <label class="search-label" for="search">Search products
+          <input id="search" type="search" placeholder="Try “bag”">
+        </label>
+      </div>
+      <div id="product-list" class="product-grid" aria-live="polite"></div>
+      <p id="empty-products" class="empty-message" hidden>No products match your search.</p>
+    </section>
+
+    <section class="section split-section" id="cart">
+      <div>
+        <p class="eyebrow">Ready when you are</p>
+        <h2>Your shopping cart</h2>
+        <div id="cart-list"></div>
+        <p class="cart-total">Total: <strong id="cart-total">$0.00</strong></p>
+      </div>
+
+      <form id="checkout-form" class="panel">
+        <h3>Checkout</h3>
+        <p class="muted">Enter your name to place this demo order.</p>
+        <label for="customer-name">Your name</label>
+        <input id="customer-name" name="customerName" type="text" maxlength="60" required>
+        <button class="button button-primary full-button" type="submit">Place order</button>
+        <p id="checkout-message" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="section" id="orders">
+      <p class="eyebrow">Your purchases</p>
+      <h2>Order history</h2>
+      <div id="order-list" class="order-list"></div>
+      <p id="empty-orders" class="empty-message">No orders yet. Your completed orders will appear here.</p>
+    </section>
+
+    <section class="section admin-section" id="admin">
+      <p class="eyebrow">Shop owner area</p>
+      <h2>Manage products</h2>
+      <p class="muted">Add new products or update and remove existing ones.</p>
+
+      <form id="product-form" class="product-form">
+        <h3 id="product-form-title">Add a product</h3>
+        <div class="form-grid">
+          <label for="product-name">Product name
+            <input id="product-name" name="name" type="text" maxlength="60" required>
+          </label>
+          <label for="product-price">Price ($)
+            <input id="product-price" name="price" type="number" min="0.01" step="0.01" required>
+          </label>
+          <label for="product-stock">Stock
+            <input id="product-stock" name="stock" type="number" min="0" step="1" required>
+          </label>
+          <label for="product-description">Description
+            <input id="product-description" name="description" type="text" maxlength="140" required>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button id="save-product" class="button button-primary" type="submit">Add product</button>
+          <button id="cancel-edit" class="button button-secondary" type="button" hidden>Cancel edit</button>
+        </div>
+      </form>
+
+      <div id="admin-product-list" class="admin-product-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Tiny online shop · A simple web project</p>
+  </footer>
+</body>
+</html>
